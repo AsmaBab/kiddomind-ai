@@ -11,8 +11,8 @@ Mini-projet de Machine Learning **non supervisé** : règles d'association (Apri
 | 💻 **Dépôt GitHub** | https://github.com/AsmaBab/kiddomind-ai |
 | 📄 **Rapport** | `Rapport_KiddoMind_AI.docx` (théorie, visualisations avant/après prétraitement, étude comparative, choix du meilleur modèle) |
 
-**Groupe :** BABEKER Asma · SLIMANETURKI Soumia  
-**Enseignant(e) :** N. DIF
+**Groupe :** BABEKER Asma · SLIMANE TURKI Soumia  
+**Enseignante :** Dr N. DIF
 
 > ⚠️ Les données sont **synthétiques** et le projet est à usage **éducatif uniquement** : les suggestions sont des idées d'activités, jamais un diagnostic ni un avis médical.
 
