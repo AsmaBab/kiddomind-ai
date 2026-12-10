@@ -1,0 +1,8 @@
+,hit@1,hit@3,hit@3 écart-type (plis),gain vs A,gain vs B,plis > A (sur 15)
+A. Popularité,0.155,0.503,0.052,0.0,-0.12,0
+B. Règles globales (mode parent),0.391,0.623,0.045,0.12,0.0,15
+C. Groupe : popularité (mode crèche),0.312,0.646,0.047,0.142,0.022,15
+D. Règles globales + popularité du groupe,0.392,0.65,0.041,0.147,0.027,15
+"E. Règles par groupe, support 0.03",0.33,0.649,0.046,0.146,0.026,15
+"E. Règles par groupe, support 0.05",0.34,0.653,0.049,0.15,0.03,15
+"E. Règles par groupe, support 0.10",0.344,0.651,0.044,0.148,0.028,15

@@ -1,0 +1,121 @@
+antecedents_txt,consequent_txt,support,confidence,lift,leverage,conviction
+activity_level=High + age_group=3-4,preferred_activity=Outdoor_Games,0.0324,0.4318,2.6132,0.02,1.4692
+activity_level=High + age_group=4-5,preferred_activity=Outdoor_Games,0.0307,0.3529,2.1358,0.0163,1.2901
+activity_level=High + attention_during_play=Moderate,preferred_activity=Outdoor_Games,0.0341,0.2985,1.8064,0.0152,1.19
+activity_level=High + attention_during_play=Short,preferred_activity=Outdoor_Games,0.046,0.3418,2.0683,0.0238,1.2682
+activity_level=High + creative_interest=Low,preferred_activity=Outdoor_Games,0.063,0.4353,2.6342,0.0391,1.4782
+activity_level=High + motor_activities=High,preferred_activity=Outdoor_Games,0.0903,0.3605,2.1819,0.0489,1.3054
+activity_level=High + play_preference=Physical,preferred_activity=Dancing,0.0324,0.2235,2.0186,0.0163,1.1453
+activity_level=High + play_preference=Physical,preferred_activity=Outdoor_Games,0.0681,0.4706,2.8478,0.0442,1.5768
+activity_level=High,preferred_activity=Outdoor_Games,0.1039,0.3144,1.9028,0.0493,1.2176
+activity_level=High + social_play=Alone,preferred_activity=Outdoor_Games,0.0358,0.2593,1.5689,0.013,1.1269
+activity_level=High + social_play=In_Group,preferred_activity=Outdoor_Games,0.0426,0.3788,2.2923,0.024,1.3437
+activity_level=High + storytelling_interest=Low,preferred_activity=Outdoor_Games,0.0443,0.4483,2.7128,0.028,1.513
+activity_level=High + storytelling_interest=Moderate,preferred_activity=Outdoor_Games,0.0307,0.3273,1.9805,0.0152,1.2408
+activity_level=High + storytelling_interest=High,preferred_activity=Storytelling,0.0494,0.3867,2.1824,0.0268,1.3416
+activity_level=Low + attention_during_play=Moderate,preferred_activity=Drawing,0.0307,0.2466,1.5398,0.0107,1.1147
+activity_level=Low + creative_interest=High,preferred_activity=Drawing,0.0477,0.4828,3.0147,0.0319,1.6237
+activity_level=Low + creative_interest=Low,preferred_activity=Puzzles,0.0307,0.2727,2.4629,0.0182,1.2227
+activity_level=Low + creative_interest=Moderate,preferred_activity=Storytelling,0.0307,0.2903,1.6386,0.012,1.1594
+activity_level=Low + motor_activities=Low,preferred_activity=Puzzles,0.0494,0.2339,2.112,0.026,1.1607
+activity_level=Low + play_preference=Creative,preferred_activity=Drawing,0.0324,0.4524,2.825,0.0209,1.5337
+activity_level=Low + play_preference=Imaginative,preferred_activity=Storytelling,0.0307,0.4865,2.7458,0.0195,1.6023
+activity_level=Low + play_preference=Individual,preferred_activity=Puzzles,0.0341,0.3922,3.5415,0.0245,1.463
+activity_level=Low + social_play=Alone,preferred_activity=Puzzles,0.0324,0.2346,2.1183,0.0171,1.1618
+activity_level=Low + storytelling_interest=High,preferred_activity=Storytelling,0.0477,0.4242,2.3945,0.0278,1.4291
+activity_level=Moderate + attention_during_play=Moderate,preferred_activity=Storytelling,0.0375,0.2821,1.592,0.0139,1.1461
+activity_level=Moderate + creative_interest=High,preferred_activity=Drawing,0.0392,0.371,2.3166,0.0223,1.3352
+activity_level=Moderate + play_preference=Imaginative,preferred_activity=Storytelling,0.0324,0.4872,2.7498,0.0206,1.6045
+activity_level=Moderate + storytelling_interest=Moderate,preferred_activity=Drawing,0.0324,0.2794,1.7448,0.0138,1.1655
+activity_level=Moderate + storytelling_interest=High,preferred_activity=Storytelling,0.0528,0.4627,2.6115,0.0326,1.5314
+age_group=2-3,preferred_activity=Sorting_Games,0.046,0.2061,2.1604,0.0247,1.1394
+age_group=2-3 + storytelling_interest=High,preferred_activity=Storytelling,0.0358,0.4565,2.5767,0.0219,1.514
+age_group=3-4 + creative_interest=High,preferred_activity=Drawing,0.0392,0.434,2.71,0.0247,1.4838
+age_group=3-4 + motor_activities=High,preferred_activity=Outdoor_Games,0.0324,0.413,2.4996,0.0194,1.4222
+age_group=4-5 + creative_interest=High,preferred_activity=Drawing,0.0358,0.3684,2.3007,0.0202,1.3298
+age_group=4-5 + creative_interest=Low,preferred_activity=Outdoor_Games,0.0341,0.3509,2.1233,0.018,1.286
+age_group=4-5 + motor_activities=High,preferred_activity=Outdoor_Games,0.0324,0.3065,1.8545,0.0149,1.2036
+age_group=4-5 + play_preference=Creative,preferred_activity=Drawing,0.0307,0.5294,3.306,0.0214,1.7847
+age_group=4-5 + storytelling_interest=High,preferred_activity=Storytelling,0.0409,0.4528,2.5559,0.0249,1.5038
+age_group=5-6 + motor_activities=High,preferred_activity=Outdoor_Games,0.0307,0.3673,2.223,0.0169,1.3194
+age_group=5-6 + social_play=In_Group,preferred_activity=Outdoor_Games,0.0324,0.2794,1.6909,0.0132,1.1584
+age_group=5-6 + storytelling_interest=High,preferred_activity=Storytelling,0.0443,0.4333,2.4458,0.0262,1.452
+attention_during_play=Long + creative_interest=High,preferred_activity=Drawing,0.0307,0.375,2.3418,0.0176,1.3438
+attention_during_play=Long + storytelling_interest=High,preferred_activity=Storytelling,0.0307,0.3396,1.9169,0.0147,1.246
+attention_during_play=Moderate + creative_interest=High,preferred_activity=Drawing,0.0477,0.3784,2.3629,0.0275,1.3511
+attention_during_play=Moderate + creative_interest=Low,preferred_activity=Storytelling,0.0358,0.2877,1.6237,0.0137,1.1551
+attention_during_play=Moderate + motor_activities=High,preferred_activity=Outdoor_Games,0.0324,0.3016,1.8251,0.0146,1.1952
+attention_during_play=Moderate + play_preference=Creative,preferred_activity=Drawing,0.0477,0.5833,3.6427,0.0346,2.0157
+attention_during_play=Moderate + play_preference=Imaginative,preferred_activity=Storytelling,0.0426,0.5682,3.2069,0.0293,1.9055
+attention_during_play=Moderate + play_preference=Physical,preferred_activity=Outdoor_Games,0.0307,0.4091,2.4756,0.0183,1.4127
+attention_during_play=Moderate + storytelling_interest=Low,preferred_activity=Outdoor_Games,0.0307,0.2609,1.5787,0.0112,1.1294
+attention_during_play=Moderate + storytelling_interest=High,preferred_activity=Storytelling,0.0664,0.4588,2.5897,0.0408,1.5204
+attention_during_play=Short + creative_interest=High,preferred_activity=Drawing,0.0358,0.3962,2.4743,0.0213,1.391
+attention_during_play=Short + motor_activities=High,preferred_activity=Dancing,0.0341,0.2105,1.9012,0.0162,1.1264
+attention_during_play=Short + motor_activities=High,preferred_activity=Outdoor_Games,0.0477,0.2947,1.7836,0.021,1.1836
+attention_during_play=Short + play_preference=Physical,preferred_activity=Outdoor_Games,0.0324,0.3654,2.2111,0.0177,1.3154
+attention_during_play=Short + social_play=In_Group,preferred_activity=Outdoor_Games,0.0341,0.3333,2.0172,0.0172,1.2521
+attention_during_play=Short + storytelling_interest=High,preferred_activity=Storytelling,0.0477,0.4118,2.3241,0.0272,1.3988
+creative_interest=High + frustration_response=Asks_For_Help,preferred_activity=Drawing,0.046,0.5094,3.1813,0.0315,1.712
+creative_interest=High + motor_activities=High,preferred_activity=Drawing,0.0307,0.3,1.8734,0.0143,1.1998
+creative_interest=High + motor_activities=Low,preferred_activity=Drawing,0.0341,0.4348,2.7151,0.0215,1.4859
+creative_interest=High + motor_activities=Moderate,preferred_activity=Drawing,0.0545,0.4267,2.6644,0.0341,1.4649
+creative_interest=High + play_preference=Creative,preferred_activity=Drawing,0.0664,0.527,3.2911,0.0463,1.7757
+creative_interest=High,preferred_activity=Drawing,0.1193,0.3867,2.4151,0.0699,1.3695
+creative_interest=High + social_play=Alone,preferred_activity=Drawing,0.0511,0.3659,2.2846,0.0287,1.3244
+creative_interest=High + social_play=In_Group,preferred_activity=Drawing,0.0392,0.451,2.8162,0.0253,1.5298
+creative_interest=High + storytelling_interest=Low,preferred_activity=Drawing,0.0409,0.5333,3.3305,0.0286,1.7997
+creative_interest=High + storytelling_interest=Moderate,preferred_activity=Drawing,0.0528,0.5167,3.2264,0.0364,1.7376
+creative_interest=High + storytelling_interest=High,preferred_activity=Storytelling,0.0426,0.3521,1.9874,0.0212,1.27
+creative_interest=Low + motor_activities=High,preferred_activity=Dancing,0.0358,0.2442,2.2052,0.0196,1.1766
+creative_interest=Low + motor_activities=High,preferred_activity=Outdoor_Games,0.0613,0.4186,2.5332,0.0371,1.4358
+creative_interest=Low + motor_activities=Low,preferred_activity=Puzzles,0.0341,0.2985,2.6958,0.0214,1.2677
+creative_interest=Low + play_preference=Individual,preferred_activity=Puzzles,0.0341,0.4,3.6123,0.0246,1.4821
+creative_interest=Low + play_preference=Physical,preferred_activity=Outdoor_Games,0.0477,0.4667,2.8241,0.0308,1.5652
+creative_interest=Low + social_play=In_Group,preferred_activity=Outdoor_Games,0.046,0.3553,2.1499,0.0246,1.2947
+creative_interest=Low + storytelling_interest=Low,preferred_activity=Outdoor_Games,0.0358,0.3134,1.8968,0.0169,1.2158
+creative_interest=Low + storytelling_interest=Moderate,preferred_activity=Outdoor_Games,0.0307,0.2609,1.5787,0.0112,1.1294
+creative_interest=Low + storytelling_interest=High,preferred_activity=Storytelling,0.0511,0.3846,2.1709,0.0276,1.3371
+creative_interest=Moderate + motor_activities=High,preferred_activity=Outdoor_Games,0.0307,0.3051,1.8462,0.0141,1.2012
+creative_interest=Moderate + play_preference=Imaginative,preferred_activity=Storytelling,0.0341,0.5556,3.1357,0.0232,1.8514
+creative_interest=Moderate + play_preference=Physical,preferred_activity=Outdoor_Games,0.0358,0.3962,2.3978,0.0209,1.3826
+creative_interest=Moderate + storytelling_interest=High,preferred_activity=Storytelling,0.0562,0.5323,3.0042,0.0375,1.7591
+frustration_response=Asks_For_Help + play_preference=Creative,preferred_activity=Drawing,0.0307,0.5806,3.6259,0.0222,2.0028
+frustration_response=Asks_For_Help + storytelling_interest=High,preferred_activity=Storytelling,0.0392,0.4035,2.2775,0.022,1.3794
+frustration_response=Changes_Activity + storytelling_interest=High,preferred_activity=Storytelling,0.0341,0.3922,2.2134,0.0187,1.3537
+frustration_response=Takes_A_Break + motor_activities=High,preferred_activity=Outdoor_Games,0.0307,0.36,2.1786,0.0166,1.3043
+frustration_response=Tries_Again + storytelling_interest=High,preferred_activity=Storytelling,0.046,0.4576,2.583,0.0282,1.5171
+motor_activities=High + play_preference=Physical,preferred_activity=Dancing,0.0426,0.2809,2.5367,0.0258,1.2366
+motor_activities=High + play_preference=Physical,preferred_activity=Outdoor_Games,0.0698,0.4607,2.7878,0.0448,1.5478
+motor_activities=High + social_play=Alone,preferred_activity=Dancing,0.0358,0.2386,2.1551,0.0192,1.168
+motor_activities=High,preferred_activity=Outdoor_Games,0.109,0.3122,1.8893,0.0513,1.2136
+motor_activities=High + social_play=In_Group,preferred_activity=Outdoor_Games,0.0511,0.4839,2.9282,0.0337,1.6173
+motor_activities=High + storytelling_interest=Low,preferred_activity=Outdoor_Games,0.0443,0.4333,2.6223,0.0274,1.4731
+motor_activities=High + storytelling_interest=Moderate,preferred_activity=Outdoor_Games,0.0358,0.3182,1.9255,0.0172,1.2243
+motor_activities=High + storytelling_interest=High,preferred_activity=Storytelling,0.0494,0.3973,2.2422,0.0274,1.3651
+motor_activities=Low + play_preference=Imaginative,preferred_activity=Storytelling,0.0307,0.4615,2.605,0.0189,1.5281
+motor_activities=Low + play_preference=Individual,preferred_activity=Puzzles,0.0375,0.4231,3.8207,0.0277,1.5414
+motor_activities=Low,preferred_activity=Puzzles,0.063,0.209,1.8878,0.0296,1.1243
+motor_activities=Low + social_play=Alone,preferred_activity=Puzzles,0.0358,0.2625,2.3706,0.0207,1.2058
+motor_activities=Low + storytelling_interest=High,preferred_activity=Storytelling,0.046,0.45,2.5399,0.0279,1.4961
+motor_activities=Moderate + play_preference=Creative,preferred_activity=Drawing,0.0392,0.5476,3.4197,0.0277,1.8565
+motor_activities=Moderate + storytelling_interest=Low,preferred_activity=Drawing,0.0307,0.2857,1.7842,0.0135,1.1758
+motor_activities=Moderate + storytelling_interest=High,preferred_activity=Storytelling,0.0545,0.4103,2.3156,0.031,1.3952
+play_preference=Creative,preferred_activity=Drawing,0.0869,0.4636,2.8953,0.0569,1.5658
+play_preference=Creative + social_play=Alone,preferred_activity=Drawing,0.0392,0.5227,3.2643,0.0272,1.7597
+play_preference=Creative + storytelling_interest=Low,preferred_activity=Drawing,0.0341,0.5714,3.5684,0.0245,1.9597
+play_preference=Creative + storytelling_interest=Moderate,preferred_activity=Drawing,0.0324,0.4872,3.0423,0.0217,1.6377
+play_preference=Imaginative,preferred_activity=Storytelling,0.0767,0.4592,2.5917,0.0471,1.5215
+play_preference=Imaginative + social_play=Alone,preferred_activity=Storytelling,0.0392,0.4792,2.7045,0.0247,1.5798
+play_preference=Imaginative + storytelling_interest=High,preferred_activity=Storytelling,0.0664,0.5735,3.2371,0.0459,1.9294
+play_preference=Individual,preferred_activity=Puzzles,0.0579,0.281,2.5376,0.0351,1.2368
+play_preference=Individual + social_play=Alone,preferred_activity=Puzzles,0.0341,0.2899,2.6176,0.0211,1.2522
+play_preference=Physical,preferred_activity=Dancing,0.0494,0.2214,1.9992,0.0247,1.1421
+play_preference=Physical,preferred_activity=Outdoor_Games,0.0886,0.3969,2.4021,0.0517,1.3842
+play_preference=Physical + social_play=Alone,preferred_activity=Outdoor_Games,0.0324,0.3065,1.8545,0.0149,1.2036
+play_preference=Physical + social_play=In_Group,preferred_activity=Outdoor_Games,0.0341,0.5128,3.1034,0.0231,1.7134
+play_preference=Physical + storytelling_interest=Low,preferred_activity=Outdoor_Games,0.0392,0.5,3.0258,0.0262,1.6695
+social_play=Alone + storytelling_interest=High,preferred_activity=Storytelling,0.0698,0.4141,2.3375,0.04,1.4045
+social_play=In_Group + storytelling_interest=High,preferred_activity=Storytelling,0.0392,0.4182,2.3603,0.0226,1.4142
+social_play=With_One_Child + storytelling_interest=High,preferred_activity=Storytelling,0.0392,0.4182,2.3603,0.0226,1.4142
+storytelling_interest=High,preferred_activity=Storytelling,0.1499,0.4171,2.354,0.0862,1.4115

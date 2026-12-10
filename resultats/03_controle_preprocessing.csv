@@ -1,0 +1,4 @@
+variante,règles,hit@1,hit@3,hit@3 écart-type,écart de hit@3 vs 02 (moyenne ± écart-type des plis)
+choix de 02 : toutes les lignes,113.0,0.378,0.613,0.016,+0.000 ± 0.000
+lignes complètes seulement (entraînement),132.0,0.361,0.605,0.028,-0.009 ± 0.017
+sans frustration_response,107.0,0.377,0.613,0.016,+0.000 ± 0.000

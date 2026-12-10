@@ -1,0 +1,4 @@
+,lignes gardées,valeurs inventées,% de lignes perdues
+NaN = item absent,1000,0,0.0
+Suppression des lignes incomplètes,877,0,12.3
+Imputation par le mode,1000,130,0.0
