@@ -96,6 +96,16 @@ button[data-baseweb="tab"] { font-weight: 800; }
 div[data-testid="stExpander"] { background: #fff; border-radius: 16px; border: 1px solid #e7e0f8; }
 div[data-testid="stFileUploader"] section { border-radius: 18px; border: 2px dashed #cbbdf5; background: #fff; }
 div[data-testid="stForm"] { background: #fff; border: 1px solid #e7e0f8; border-radius: 22px; }
+
+/* thème clair forcé : évite les champs sombres quand le navigateur est en mode sombre */
+:root { color-scheme: light; }
+.stApp label, .stApp [data-testid="stWidgetLabel"] p, .stApp [data-testid="stWidgetLabel"] label { color: #2a2347 !important; }
+section[data-testid="stSidebar"] label p, section[data-testid="stSidebar"] div[role="radiogroup"] p { color: #2a2347 !important; }
+div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background-color: #f3effd !important; border-color: #e7e0f8 !important; color: #2a2347 !important; }
+div[data-baseweb="select"] span, div[data-baseweb="select"] div, div[data-baseweb="select"] input { color: #2a2347 !important; }
+div[data-baseweb="select"] svg { fill: #2a2347 !important; }
+div[data-baseweb="popover"] ul, div[data-baseweb="popover"] li, div[data-baseweb="menu"] { background-color: #ffffff !important; color: #2a2347 !important; }
+div[data-baseweb="popover"] li:hover { background-color: #efe9fd !important; }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
