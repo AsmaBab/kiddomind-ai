@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import io
 import re
+import unicodedata
 from pathlib import Path
 
 import altair as alt
@@ -415,24 +416,56 @@ def page_parent():
 # ═══════════════════════════════ ESPACE CRÈCHE ═══════════════════════════════
 NAME_COL = "Enfant"
 UI_COLS = {"attention_during_play": "Attention", "creative_interest": "Créativité", "motor_activities": "Motricité", "storytelling_interest": "Histoires"}
-ID_COLS = ["child_id", "enfant", "prenom", "prénom", "nom", "surnom", "name", "id"]
+ID_COLS = ["child_id", "enfant", "prenom", "nom", "surnom", "name", "id"]
+# Noms de colonnes acceptés (sans accents, en minuscules) : les noms du jeu de données et les noms français
+COL_ALIASES = {"attention_during_play": ["attention_during_play", "attention"],
+               "creative_interest": ["creative_interest", "creativite", "creativity"],
+               "motor_activities": ["motor_activities", "motricite"],
+               "storytelling_interest": ["storytelling_interest", "histoires", "histoire", "storytelling"]}
 
-# Fichier d'exemple : 15 enfants (moyennes de 0 à 2)
-EXAMPLE_ROWS = [
-    ("Amina", 1.60, 1.70, 0.50, 1.20), ("Yanis", 0.40, 0.30, 1.90, 0.50), ("Lina", 1.20, 1.80, 0.70, 1.60),
-    ("Adam", 0.60, 0.50, 1.70, 0.80), ("Sara", 1.80, 1.20, 0.40, 1.70), ("Ilyes", 1.00, 1.00, 1.00, 1.00),
-    ("Nour", 0.30, 1.60, 0.60, 0.40), ("Rayan", 0.80, 0.40, 1.80, 0.30), ("Mariam", 1.50, 0.90, 0.50, 1.90),
-    ("Anis", 1.90, 1.90, 1.10, 1.40), ("Inès", 0.50, 1.30, 1.20, 0.90), ("Walid", 1.10, 0.60, 1.50, 1.00),
-    ("Maya", 1.70, 1.50, 0.30, 0.70), ("Zakaria", 0.20, 0.20, 0.40, 0.30), ("Lyna", 1.30, 1.10, 1.60, 1.80),
-]
+# Niveaux 0 / 1 / 2 : même encodage que dans les notebooks (faible = 0, moyen = 1, élevé = 2)
+LEVEL_WORDS = {"low": 0, "short": 0, "faible": 0, "court": 0, "courte": 0, "bas": 0, "basse": 0,
+               "moderate": 1, "medium": 1, "moyen": 1, "moyenne": 1, "modere": 1, "moderee": 1,
+               "high": 2, "long": 2, "eleve": 2, "elevee": 2, "longue": 2, "haut": 2, "haute": 2, "fort": 2, "forte": 2}
+LEVEL_LABELS = {  # libellés affichés dans le tableau de l'application
+    "attention_during_play": ["Courte", "Moyenne", "Longue"],
+    "creative_interest": ["Faible", "Moyen", "Élevé"],
+    "motor_activities": ["Faible", "Moyen", "Élevé"],
+    "storytelling_interest": ["Faible", "Moyen", "Élevé"],
+}
 
 
-def example_file() -> pd.DataFrame:
-    return pd.DataFrame(EXAMPLE_ROWS, columns=["prenom", *UI_COLS.keys()])
+def _norm(x) -> str:
+    s = unicodedata.normalize("NFKD", str(x)).encode("ascii", "ignore").decode().strip().lower()
+    return re.sub(r"[\s\-]+", "_", s)
+
+
+def to_level(v):
+    """Valeur d'une case -> niveau 0 / 1 / 2 (None si vide). Accepte les mots (Low, Faible...) et les nombres (arrondis)."""
+    try:
+        if pd.isna(v):
+            return None
+    except (TypeError, ValueError):
+        pass
+    t = str(v).strip()
+    if t == "" or t.lower() in ("nan", "none", "nat", "<na>"):
+        return None
+    try:
+        return int(np.floor(min(max(float(t.replace(",", ".")), 0.0), 2.0) + 0.5))
+    except ValueError:
+        pass
+    k = _norm(t)
+    if k in LEVEL_WORDS:
+        return LEVEL_WORDS[k]
+    raise ValueError(t)
+
+
+def level_label(col: str, level) -> str | None:
+    return None if level is None or pd.isna(level) else LEVEL_LABELS[col][int(level)]
 
 
 def empty_table() -> pd.DataFrame:
-    return pd.DataFrame({NAME_COL: pd.Series(dtype="str"), **{v: pd.Series(dtype="float") for v in UI_COLS.values()}})
+    return pd.DataFrame({NAME_COL: pd.Series(dtype="object"), **{v: pd.Series(dtype="object") for v in UI_COLS.values()}})
 
 
 def read_xlsx_basic(file) -> pd.DataFrame:
@@ -480,7 +513,7 @@ def read_xlsx_basic(file) -> pd.DataFrame:
     return pd.DataFrame(rows[1:], columns=[str(h) for h in rows[0]])
 
 
-def parse_upload(file) -> pd.DataFrame:
+def parse_upload(file) -> tuple[pd.DataFrame, str]:
     name = file.name.lower()
     if name.endswith(".xlsx"):
         try:
@@ -495,29 +528,97 @@ def parse_upload(file) -> pd.DataFrame:
             raise ValueError("le format .xls n’est pas pris en charge ici : enregistrez le fichier en .xlsx ou en .csv")
     else:
         raw = pd.read_csv(file, sep=None, engine="python", encoding="utf-8-sig")
-    raw.columns = [str(c).strip().lower() for c in raw.columns]
-    missing = [c for c in COLS if c not in raw.columns]
+    raw.columns = [_norm(c) for c in raw.columns]
+    found, missing = {}, []
+    for c in COLS:
+        hit = next((a for a in COL_ALIASES[c] if a in raw.columns), None)
+        found[c] = hit
+        if hit is None:
+            missing.append(c)
     if missing:
         raise ValueError("Colonnes manquantes : " + ", ".join(missing))
-    nums = raw[COLS].apply(lambda s: pd.to_numeric(s.astype(str).str.replace(",", ".", regex=False), errors="coerce"))
-    out = nums.rename(columns=UI_COLS)
+    bad, levels = [], {}
+    for c in COLS:
+        vals = []
+        for v in raw[found[c]]:
+            try:
+                vals.append(to_level(v))
+            except ValueError as bad_value:
+                bad.append(str(bad_value))
+                vals.append(None)
+        levels[c] = pd.to_numeric(pd.Series(vals, dtype="object"), errors="coerce")
+    if bad:
+        shown = ", ".join(f"« {b} »" for b in list(dict.fromkeys(bad))[:4])
+        raise ValueError(f"valeurs non reconnues : {shown}. Valeurs acceptées : Low / Moderate / High (ou Faible / Moyen / Élevé) ; "
+                         "pour l’attention : Short / Moderate / Long (ou Courte / Moyenne / Longue)")
+    lv = pd.DataFrame(levels)
     idc = next((c for c in ID_COLS if c in raw.columns), None)
-    out.insert(0, NAME_COL, raw[idc].astype(str) if idc else [f"Enfant {i + 1}" for i in range(len(raw))])
-    return out
+    names = raw[idc].astype(str).str.strip() if idc else pd.Series([f"Enfant {i + 1}" for i in range(len(raw))])
+    note = ""
+    if idc and names.duplicated().any():  # plusieurs lignes pour un même enfant : moyenne par enfant, comme dans le notebook 02
+        n_rows = len(names)
+        lv = lv.groupby(names.to_numpy(), sort=False).mean()
+        names = pd.Series(lv.index)
+        lv = np.floor(lv.reset_index(drop=True) + 0.5)
+        note = f" ({n_rows} lignes regroupées par enfant : moyenne arrondie au niveau le plus proche)"
+    out = pd.DataFrame({NAME_COL: names.to_numpy()})
+    for c in COLS:
+        out[UI_COLS[c]] = [level_label(c, x) for x in lv[c]]
+    return out.astype(object), note
 
 
 def assign_groups(df: pd.DataFrame) -> pd.DataFrame:
     clean = df.copy()
-    clean[NAME_COL] = [str(n) if str(n).strip() not in ("", "nan", "None") else f"Enfant {i + 1}" for i, n in enumerate(clean[NAME_COL])]
-    ui = list(UI_COLS.values())
-    clean = clean.dropna(subset=ui)
+    clean[NAME_COL] = [str(n) if str(n).strip() not in ("", "nan", "None", "<NA>") else f"Enfant {i + 1}" for i, n in enumerate(clean[NAME_COL])]
+
+    def safe(v):
+        try:
+            return to_level(v)
+        except ValueError:
+            return None
+
+    lv = pd.DataFrame({c: pd.to_numeric(pd.Series([safe(v) for v in clean[UI_COLS[c]]], index=clean.index, dtype="object"), errors="coerce") for c in COLS})
+    ok = lv.notna().all(axis=1)
+    clean, lv = clean[ok].copy(), lv[ok]
     if len(clean) == 0:
         return clean
-    clean[ui] = clean[ui].astype(float).clip(0, 2)
-    arr = clean[ui].to_numpy(float)
+    arr = lv.to_numpy(float)
     scaler = CLUSTER["scaler"]
     clean["Groupe"] = CLUSTER["clusterer"].predict(scaler.transform(arr) if scaler is not None else arr).astype(int)
     return clean
+
+
+def _toggle_add_form() -> None:
+    st.session_state.show_add = not st.session_state.get("show_add", False)
+
+
+def add_child_form() -> None:
+    """Bouton « Ajouter un enfant » : ajoute une ligne à la liste (par exemple un enfant oublié après l'import du fichier)."""
+    opened = st.session_state.get("show_add", False)
+    st.button("✖ Fermer le formulaire" if opened else "➕ Ajouter un enfant", key="btn_add_child", on_click=_toggle_add_form)
+    msg = st.session_state.pop("add_msg", None)
+    if msg:
+        st.success(msg)
+    if not opened:
+        return
+    with st.form("add_child_form", clear_on_submit=True):
+        name = st.text_input("Prénom ou surnom de l’enfant", placeholder="ex. Amina")
+        picks = {}
+        for col, (c, label) in zip(st.columns(4), UI_COLS.items()):
+            picks[c] = col.selectbox(label, LEVEL_LABELS[c], index=None, placeholder="Choisir…", key=f"add_{c}")
+        submitted = stretch(st.form_submit_button, "✅ Ajouter à la liste", type="primary")
+    if not submitted:
+        return
+    if any(v is None for v in picks.values()):
+        st.warning("Choisissez une valeur pour chacun des quatre intérêts.")
+        return
+    base = st.session_state.get("creche_latest", st.session_state.creche_df)  # liste actuelle, modifications du tableau comprises
+    name = name.strip() or f"Enfant {len(base) + 1}"
+    row = pd.DataFrame([{NAME_COL: name, **{UI_COLS[c]: v for c, v in picks.items()}}])
+    st.session_state.creche_df = pd.concat([base.astype(object), row.astype(object)], ignore_index=True)
+    st.session_state.ver += 1
+    st.session_state.add_msg = f"✅ {name} a été ajouté(e) à la liste."
+    st.rerun()
 
 
 def page_creche():
@@ -533,10 +634,11 @@ def page_creche():
             sig = (up.name, up.size)
             if st.session_state.get("last_sig") != sig:
                 try:
-                    df = parse_upload(up)
+                    df, note = parse_upload(up)
                     st.session_state.creche_df, st.session_state.ver = df, st.session_state.ver + 1
+                    st.session_state.pop("creche_latest", None)
                     st.session_state.last_sig = sig
-                    st.session_state.upload_msg = f"✅ {len(df)} enfant(s) importé(s) depuis « {up.name} »."
+                    st.session_state.upload_msg = f"✅ {len(df)} enfant(s) importé(s) depuis « {up.name} »{note}."
                     st.rerun()
                 except Exception as exc:
                     st.error(f"Impossible de lire le fichier : {exc}")
@@ -544,22 +646,26 @@ def page_creche():
             st.success(st.session_state.upload_msg)
     with right:
         md('<div class="card" style="height:auto"><b>📄 Format du fichier</b>'
-           '<p style="margin-top:.3rem;font-size:.88rem">Une ligne par enfant, avec ces colonnes (moyennes de 0 à 2) :<br>'
-           "<code>attention_during_play</code> · <code>creative_interest</code> · <code>motor_activities</code> · <code>storytelling_interest</code><br>"
-           "Optionnel : une colonne <code>prenom</code> ou <code>child_id</code>.</p></div>")
-       
+           '<p style="margin-top:.3rem;font-size:.88rem">Une ligne par enfant, avec les vraies valeurs observées :<br>'
+           "<code>attention_during_play</code> : Short · Moderate · Long<br>"
+           "<code>creative_interest</code>, <code>motor_activities</code>, <code>storytelling_interest</code> : Low · Moderate · High<br>"
+           "Optionnel : une colonne <code>prenom</code> ou <code>child_id</code>. "
+           "Les mots français (Faible, Moyen, Élevé, Courte, Moyenne, Longue) sont aussi acceptés.</p></div>")
 
     st.write("")
     st.markdown("#### 2 · Vérifier ou compléter la liste")
-    st.caption("Intérêts moyens de chaque enfant (0 = faible · 1 = moyen · 2 = élevé). Modifiez les valeurs ou ajoutez des lignes.")
+    st.caption("Niveau de chaque enfant pour ses quatre intérêts. Choisissez une valeur dans chaque liste ou ajoutez des lignes.")
     cfg = {NAME_COL: st.column_config.TextColumn(NAME_COL)}
-    for v in UI_COLS.values():
-        cfg[v] = st.column_config.NumberColumn(v, min_value=0.0, max_value=2.0, step=0.1, format="%.2f")
+    for c, v in UI_COLS.items():
+        cfg[v] = st.column_config.SelectboxColumn(v, options=LEVEL_LABELS[c])
+    add_child_form()
     edited = stretch(st.data_editor, st.session_state.creche_df, num_rows="dynamic", hide_index=True, column_config=cfg, key=f"editor_{st.session_state.ver}")
+    st.session_state.creche_latest = edited
     if st.button("🗑️ Vider le tableau"):
         st.session_state.creche_df = empty_table()
         st.session_state.ver += 1
         st.session_state.pop("upload_msg", None)
+        st.session_state.pop("creche_latest", None)
         st.rerun()
 
     res = assign_groups(edited) if len(edited) else edited.iloc[0:0]
