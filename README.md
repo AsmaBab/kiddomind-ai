@@ -9,7 +9,7 @@ Mini-projet de Machine Learning **non supervisé** : règles d'association (Apri
 |---|---|
 | 🌐 **Application déployée** | https://kiddomind-ai-3yk56cfxmxgtcdd8ggmx8k.streamlit.app/ |
 | 💻 **Dépôt GitHub** | https://github.com/AsmaBab/kiddomind-ai |
-| 📄 **Rapport** | `Rapport_KiddoMind_AI.docx` (théorie, visualisations avant/après prétraitement, étude comparative, choix du meilleur modèle) |
+| 📄 **Rapport** | `Rapport_KiddoMind_AI.pdf` (données, prétraitement, comparaison des algorithmes, choix du meilleur modèle et de ses critères, limites) |
 
 **Groupe :** BABEKER Asma · SLIMANE TURKI Soumia  
 **Enseignante :** Dr N. DIF
@@ -27,13 +27,13 @@ L'application propose deux espaces :
 | 👨‍👩‍👧 **Espace parent** | un parent | le profil d'un enfant (9 questions, toutes facultatives) | **3 activités** adaptées, avec un conseil pour chacune |
 | 🏫 **Espace crèche** | une crèche | un fichier **Excel ou CSV** (ou une saisie dans le tableau) | enfants répartis en **groupes de profil proche** et **activités collectives** |
 
-L'espace crèche permet aussi de modifier le tableau directement dans l'application, puis de télécharger les résultats (groupe, profil et activités conseillées pour chaque enfant) en Excel.
+Dans l'espace crèche, la liste des enfants se complète directement dans l'application : le bouton **➕ Ajouter un enfant** ajoute un enfant oublié après l'import du fichier, et le tableau reste modifiable. Les résultats (groupe, profil et activités conseillées pour chaque enfant) se téléchargent en Excel.
 
 ### Utilisation rapide
 
 1. Ouvrir l'[application](https://kiddomind-ai-3yk56cfxmxgtcdd8ggmx8k.streamlit.app/).
 2. **Parent :** choisir un exemple ou remplir le formulaire, puis cliquer sur « Proposer des activités ».
-3. **Crèche :** déposer un fichier (par exemple `exemple_creche_15_enfants.xlsx`, fourni dans ce dépôt) et lire les résultats.
+3. **Crèche :** déposer un fichier Excel ou CSV (par exemple `exemple_creche_15_enfants.xlsx`, fourni dans ce dépôt), ajouter si besoin un enfant avec le bouton **➕ Ajouter un enfant**, puis lire les résultats.
 
 ---
 
@@ -115,6 +115,7 @@ Validation croisée par enfant (5 plis × 3 répétitions), regroupement **refai
 git clone https://github.com/AsmaBab/kiddomind-ai.git
 cd kiddomind-ai
 
+# Python 3.10 ou plus récent (projet développé avec Python 3.13)
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (Linux / Mac : source .venv/bin/activate)
 pip install -r requirements.txt
@@ -125,17 +126,19 @@ L'application s'ouvre sur http://localhost:8501.
 
 ### Format du fichier pour l'espace crèche
 
-Un fichier d'exemple de 15 enfants est fourni : `exemple_creche_15_enfants.xlsx`.
+Un fichier d'exemple de 15 enfants est fourni : `exemple_creche_15_enfants.xlsx` (une ligne par enfant, avec les **vraies valeurs observées**, comme dans le jeu de données).
 
 | Colonne | Obligatoire | Contenu |
 |---|---|---|
-| `attention_during_play` | oui | moyenne de 0 à 2 |
-| `creative_interest` | oui | moyenne de 0 à 2 |
-| `motor_activities` | oui | moyenne de 0 à 2 |
-| `storytelling_interest` | oui | moyenne de 0 à 2 |
+| `attention_during_play` | oui | `Short`, `Moderate` ou `Long` |
+| `creative_interest` | oui | `Low`, `Moderate` ou `High` |
+| `motor_activities` | oui | `Low`, `Moderate` ou `High` |
+| `storytelling_interest` | oui | `Low`, `Moderate` ou `High` |
 | `prenom` ou `child_id` | non | identifiant de l'enfant (un surnom suffit) |
 
-Formats acceptés : `.xlsx` et `.csv` (séparateur `,` ou `;`, décimales `.` ou `,`). Pour un ancien `.xls`, l'enregistrer d'abord en `.xlsx`.
+Les mots français (Faible, Moyen, Élevé, Courte, Moyenne, Longue) sont aussi acceptés, ainsi que les niveaux numériques 0, 1 et 2 (arrondis au niveau le plus proche). Une valeur inconnue est signalée par un message clair.
+
+Formats acceptés : `.xlsx` et `.csv` (séparateur `,` ou `;`). Pour un ancien `.xls`, l'enregistrer d'abord en `.xlsx`.
 
 ### Rejouer les notebooks (facultatif)
 
@@ -152,7 +155,7 @@ kiddomind-ai/
 ├── requirements.txt                    # bibliothèques de l'application
 ├── .streamlit/config.toml              # thème clair de l'application
 ├── exemple_creche_15_enfants.xlsx      # fichier d'exemple pour l'espace crèche
-├── Rapport_KiddoMind_AI.docx           # rapport du projet
+├── Rapport_KiddoMind_AI.pdf            # rapport du projet
 ├── 01_Data_Understanding.ipynb
 ├── 02_Preprocessing.ipynb
 ├── 03_Association_Rules.ipynb
@@ -178,3 +181,15 @@ L'application est hébergée sur **Streamlit Community Cloud** à partir de ce d
 - **Activités sans règle :** construction et jeux d'imitation n'apparaissent dans aucune règle, et jeux de tri dans une seule ; elles ne sont proposées que par repli sur la popularité.
 - **Apprentissage hors crèche :** groupes et règles sont appris sur les 200 enfants de référence puis seulement **appliqués** à une crèche.
 - **Éthique :** suggestions éducatives uniquement, pas de diagnostic ni d'évaluation médicale ; les enfants sont désignés par un surnom.
+
+## 7. Correspondance avec le cahier des charges du mini-projet
+
+| Exigence | Où la trouver dans le projet |
+|---|---|
+| Application de ML non supervisé (association) | règles d'association (Apriori, FP-Growth, Eclat) : notebook `03` ; regroupement K-Means / Ward / GMM : notebook `04` |
+| Jeu de données lié au domaine | `kiddomind_children.csv` : 1 000 observations de 200 enfants (jeu synthétique) |
+| Prétraitement adapté au domaine et aux méthodes | notebook `02`, `transactions.csv`, `children_candidates.csv`, tableaux `resultats/02_*` |
+| Plusieurs entraînements (algorithmes, hyperparamètres) | 3 algorithmes d'association comparés et 81 configurations testées (`03`) ; 3 algorithmes de regroupement, 3 jeux de variables et plusieurs valeurs de k, soit 63 combinaisons (`04`) ; 5 stratégies comparées (`05`) |
+| Meilleur modèle déployé dans une application | application Streamlit `app.py` : https://kiddomind-ai-3yk56cfxmxgtcdd8ggmx8k.streamlit.app/ |
+| Rapport : résultats comparés, meilleur modèle, critères de choix | `Rapport_KiddoMind_AI.pdf` ; tableaux dans `resultats/` ; 14 figures dans les notebooks `01`, `03`, `04` et `05` |
+| Code Jupyter et application déployée | notebooks `01` à `05` et lien de l'application ci-dessus |
